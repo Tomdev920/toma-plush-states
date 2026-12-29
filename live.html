@@ -89,6 +89,7 @@ li{font-size:13.5px;margin-bottom:6px}
   <div class="controls">
     <button id="b-snd">شغّل بالصوت</button>
     <button id="b-mode">جرّبها زي التطبيق (ملفين)</button>
+    <button id="b-done" disabled>الكلام خلص</button>
   </div>
   <p class="muted" style="text-align:center">السكوت 4.33 ثانية (لفّتين) · الكلام 9.17 ثانية · الدورة 13.5 ثانية.</p>
   <p id="st" class="muted" style="text-align:center"></p>
@@ -124,8 +125,8 @@ li{font-size:13.5px;margin-bottom:6px}
 <script>
 (function(){
   var one=document.getElementById('v-one'), vi=document.getElementById('v-idle'), vt=document.getElementById('v-talk');
-  var sndBtn=document.getElementById('b-snd'), modeBtn=document.getElementById('b-mode'), st=document.getElementById('st');
-  var modes=['one','two','pp'], mi=0, sound=false, passes=0, speechTimer=null;
+  var sndBtn=document.getElementById('b-snd'), modeBtn=document.getElementById('b-mode'), st=document.getElementById('st'), doneBtn=document.getElementById('b-done');
+  var modes=['one','two','pp'], mi=0, sound=false, passes=0, speechTimer=null, inTalk=false, exiting=false;
 
   function m(){ return modes[mi]; }
   function paint(){
@@ -137,16 +138,18 @@ li{font-size:13.5px;margin-bottom:6px}
     modeBtn.textContent = k==='one' ? 'جرّبها زي التطبيق (ملفين)'
                         : (k==='two' ? 'كلام مستمر (لوب عكسي + خروج)' : 'رجّع الملف الواحد');
     sndBtn.textContent = sound ? 'اسكت الصوت' : 'شغّل بالصوت';
-    if(k==='one'){ st.textContent='ملف واحد — مستحيل يحصل تقطيع'; }
-    else if(k==='two'){ st.textContent='ملفين، تبديل عند آخر فريم'; }
+    if(k==='one'){ st.textContent='ملف واحد — مستحيل يحصل تقطيع. «الكلام خلص» بيعمل قطع فوري.'; }
+    else if(k==='two'){ st.textContent='ملفين، تبديل عند آخر فريم. «الكلام خلص» بيقصّر الخروج.'; }
   }
   function clearT(){ if(speechTimer){ clearTimeout(speechTimer); speechTimer=null; } }
   function playIdle(){
+    inTalk=false; exiting=false; doneBtn.disabled=true;
     clearT(); vt.pause(); vt.loop=false; vt.currentTime=0;
     vi.currentTime=0; vi.play().catch(function(){});
     if(m()==='pp'){ st.textContent='سكوت…'; }
   }
   function playTalk(){
+    inTalk=true; exiting=false; doneBtn.disabled=false;
     vi.pause(); vi.currentTime=0;
     vt.currentTime=0; vt.loop = (m()==='pp');
     vt.play().catch(function(){}); clearT();
@@ -171,6 +174,18 @@ li{font-size:13.5px;margin-bottom:6px}
   });
   vt.addEventListener('ended',function(){ if(m()!=='one') playIdle(); });
 
+  doneBtn.onclick=function(){
+    if(!inTalk || exiting) return;
+    exiting=true; doneBtn.disabled=true;
+    if(m()==='one'){
+      one.currentTime=0; one.play().catch(function(){});
+      inTalk=false; exiting=false;
+      st.textContent='الكلام خلص — قطع فوري لسكوت (من غير خروج)';
+    } else {
+      vt.loop=false;
+      st.textContent='الكلام خلص — بيخرج من مكانه ده، بيكمّل لحد فريم 47 وبعدها سكوت';
+    }
+  };
   sndBtn.onclick=function(){ sound=!sound; paint(); if(m()==='one'){ one.play().catch(function(){}); } else { restart(); } };
   modeBtn.onclick=function(){ mi=(mi+1)%3; paint(); restart(); };
   paint(); one.play().catch(function(){});

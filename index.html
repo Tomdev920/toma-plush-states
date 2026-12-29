@@ -26,18 +26,16 @@ h2{font-size:18px;margin:0 0 12px;font-weight:700}
 p{margin:0 0 10px;font-size:14px}
 .muted{color:var(--muted);font-size:12.5px}
 
-/* stage */
 .demo{max-width:420px;margin:0 auto}
 .stage{position:relative;width:min(100%,330px);aspect-ratio:9/16;margin:0 auto;border-radius:20px;overflow:hidden;background:#2ecc40;border:1px solid var(--hair)}
 .stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
 .stage video.is-on{display:block}
-.controls{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.controls{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;justify-content:center}
 button{font-family:inherit;font-size:13.5px;font-weight:600;color:var(--green2);background:var(--card);
   border:1px solid #E8E3D6;border-radius:12px;padding:9px 14px;cursor:pointer}
 button.main{color:#fff;background:var(--green);border-color:var(--green)}
 button:active{transform:translateY(1px)}
 
-/* cards */
 .grid{display:grid;gap:14px;grid-template-columns:1fr}
 @media(min-width:620px){.grid{grid-template-columns:1fr 1fr}}
 .card{border:1px solid var(--hair);border-radius:18px;padding:12px;background:var(--card)}
@@ -54,18 +52,30 @@ table{width:100%;border-collapse:collapse;font-size:13px;margin-top:4px}
 th,td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--hair);vertical-align:top}
 th{font-size:12px;color:var(--muted);font-weight:600}
 td:first-child{color:var(--ink2);white-space:nowrap}
-.mono{direction:ltr;display:inline-block;font-variant-numeric:tabular-nums}
 ul{margin:0;padding-inline-start:18px}
 li{font-size:13.5px;margin-bottom:6px}
+
+/* transparent section */
+.stage2{position:relative;width:min(100%,330px);aspect-ratio:9/16;margin:0 auto;border-radius:20px;overflow:hidden;border:1px solid var(--hair);background:#FCFAF5}
+.stage2 canvas{width:100%;height:100%;display:block}
+.swatches{display:flex;gap:8px;margin-top:10px;justify-content:center}
+.sw{width:28px;height:28px;border-radius:9px;border:2px solid #E8E3D6;cursor:pointer;padding:0}
+.sw.on{outline:2px solid var(--green2);outline-offset:2px}
+.stills{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.still{border:1px solid var(--hair);border-radius:12px;padding:6px;
+  background:repeating-conic-gradient(#ececec 0 25%, #ffffff 0 50%) 50%/18px 18px}
+.still img{width:100%;display:block;border-radius:8px}
+.still span{display:block;font-size:11.5px;color:var(--muted);text-align:center;margin-top:5px}
+.pair{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 </style>
 </head>
 <body>
 <div class="wrap">
 
 <header class="head">
-  <div class="fact">720×1280 · 24 إطار/ثانية · حلقتين</div>
+  <div class="fact">720×1280 · 24 إطار/ثانية · حلقتين + مات</div>
   <h1>تومة: وضع السكوت ووضع الكلام</h1>
-  <p class="intro">وضعين للشخصية، كل واحد بيلف على نفسه لوحده. الاتنين بيبدأوا من نفس الوقفة بالظبط،
+  <p class="intro">وضعين للشخصية، كل واحد بيلف على نفسه لوحده. الاتنين بيبدأوا من نفس الوقفة،
   عشان لما التطبيق يبدّل بينهم ميبانش فيه قطع.</p>
 </header>
 
@@ -79,7 +89,7 @@ li{font-size:13.5px;margin-bottom:6px}
     <button id="btnTalk">وضع الكلام</button>
     <button id="btnSound">صوت الكلام</button>
   </div>
-  <p class="muted">التبديل هنا مفاجئ من غير فيد، زي ما التطبيق بيعمله بالظبط.</p>
+  <p class="muted" style="text-align:center">التبديل هنا مفاجئ من غير فيد، زي ما التطبيق بيعمله بالظبط.</p>
 </section>
 
 <section>
@@ -118,6 +128,46 @@ li{font-size:13.5px;margin-bottom:6px}
 </section>
 
 <section>
+  <h2>النسخة الشفافة (خلفية متشالة)</h2>
+  <p>لكل وضع فيه فيديو لون + فيديو مات أسود وأبيض بنفس الطول والمقاس، والتطبيق بيضربهم في بعض بالشيدر.
+  اللي تحت ده نفس الحكاية شغالة قدامك دلوقتي: اللون × المات على خلفية ملونة.</p>
+
+  <div class="stage2"><canvas id="glc" width="720" height="1280"></canvas></div>
+  <div class="swatches">
+    <button class="sw on" data-bg="252,250,245" style="background:#FCFAF5"></button>
+    <button class="sw" data-bg="62,74,51" style="background:#3E4A33"></button>
+    <button class="sw" data-bg="24,30,60" style="background:#181E3C"></button>
+    <button class="sw" data-bg="226,238,228" style="background:#E2EEE4"></button>
+  </div>
+  <div class="controls">
+    <button id="glIdle" class="main">وضع السكوت</button>
+    <button id="glTalk">وضع الكلام</button>
+  </div>
+  <p class="muted" style="text-align:center">لو الشفافية مش ظاهرة عندك، الصور الثابتة تحت بتوريك النتيجة.</p>
+
+  <div class="stills">
+    <div class="still"><img src="idle.png" alt="وضع السكوت شفاف" /><span>idle.png — أول فريم</span></div>
+    <div class="still"><img src="talk.png" alt="وضع الكلام شفاف" /><span>talk.png — أول فريم</span></div>
+  </div>
+
+  <div class="pair">
+    <a class="dl" href="idle-matte.mp4" download>idle-matte.mp4</a>
+    <a class="dl" href="talk-matte.mp4" download>talk-matte.mp4</a>
+    <a class="dl" href="idle.png" download>idle.png</a>
+    <a class="dl" href="talk.png" download>talk.png</a>
+  </div>
+
+  <table style="margin-top:14px">
+    <tr><th></th><th>وضع السكوت</th><th>وضع الكلام</th></tr>
+    <tr><td>المات</td><td>43 فريم · 1.79 ث</td><td>159 فريم · 6.63 ث</td></tr>
+    <tr><td>نسبة الجسم الظاهر</td><td>16.9% من الكادر</td><td>17.0% من الكادر</td></tr>
+    <tr><td>المقاس</td><td colspan="2">720×1280 · 24 إطار/ثانية · H.264 yuv420p · أبيض = ظاهر، أسود = شفاف</td></tr>
+  </table>
+  <p class="muted">المفتاح: chromakey ‎0x24C954 بمقاس 0.05 وبليند 0.01، من غير despill، وبعدها تقليص الألفا 2 بكسل.
+  التقليص ده اللي بيشيل الهالة الخضرا وبيسيب الكريبر أخضر زي ما هو.</p>
+</section>
+
+<section>
   <h2>الفيديو كامل بعد قص السكات</h2>
   <article class="card">
     <video src="clip.mp4" muted loop playsinline controls preload="metadata"></video>
@@ -140,6 +190,11 @@ li{font-size:13.5px;margin-bottom:6px}
 </section>
 
 </div>
+
+<video id="cIdle" src="idle.mp4" muted loop playsinline preload="auto" style="display:none"></video>
+<video id="cTalk" src="talk.mp4" muted loop playsinline preload="auto" style="display:none"></video>
+<video id="mIdle" src="idle-matte.mp4" muted loop playsinline preload="auto" style="display:none"></video>
+<video id="mTalk" src="talk-matte.mp4" muted loop playsinline preload="auto" style="display:none"></video>
 
 <script>
 (function(){
@@ -165,6 +220,75 @@ li{font-size:13.5px;margin-bottom:6px}
   });
   vIdle.classList.add('is-on');
   vIdle.play().catch(function(){});
+})();
+
+(function(){
+  var cv=document.getElementById('glc');
+  var cIdle=document.getElementById('cIdle'), cTalk=document.getElementById('cTalk');
+  var mIdle=document.getElementById('mIdle'), mTalk=document.getElementById('mTalk');
+  var bg=[252/255,250/255,245/255];
+  var gl=cv.getContext('webgl',{antialias:false,alpha:false});
+  if(!gl){ cv.style.display='none'; return; }
+
+  var vs='attribute vec2 p;varying vec2 uv;void main(){uv=vec2(p.x*0.5+0.5,0.5-p.y*0.5);gl_Position=vec4(p,0.0,1.0);}';
+  var fs='precision mediump float;varying vec2 uv;uniform sampler2D uC;uniform sampler2D uM;uniform vec3 uBg;void main(){vec4 c=texture2D(uC,uv);float a=texture2D(uM,uv).r;gl_FragColor=vec4(mix(uBg,c.rgb,a),1.0);}';
+  function sh(t,s){var x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);return x;}
+  var pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));
+  gl.linkProgram(pr);gl.useProgram(pr);
+  var buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+  var loc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  var uC=gl.getUniformLocation(pr,'uC'), uM=gl.getUniformLocation(pr,'uM'), uBg=gl.getUniformLocation(pr,'uBg');
+  function tex(){
+    var t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+    return t;
+  }
+  var tC=tex(), tM=tex();
+  gl.uniform1i(uC,0);gl.uniform1i(uM,1);
+
+  var mode='idle';
+  function pick(){ return mode==='idle' ? [cIdle,mIdle] : [cTalk,mTalk]; }
+
+  function upload(v,t){
+    gl.activeTexture(gl.TEXTURE0+ (t===tC?0:1));
+    gl.bindTexture(gl.TEXTURE_2D,t);
+    try{ gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,v); }catch(e){}
+  }
+  var lastC=-1,lastM=-1;
+  function draw(){
+    var p=pick(), v=p[0], m=p[1];
+    if(v.readyState>=2 && v.currentTime!==lastC){ upload(v,tC); lastC=v.currentTime; }
+    if(m.readyState>=2 && m.currentTime!==lastM){ upload(m,tM); lastM=m.currentTime; }
+    gl.uniform3f(uBg,bg[0],bg[1],bg[2]);
+    gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+    requestAnimationFrame(draw);
+  }
+
+  function start(which){
+    mode=which;
+    var p=pick(); p[0].play().catch(function(){}); p[1].play().catch(function(){});
+    var other = which==='idle' ? [cTalk,mTalk] : [cIdle,mIdle];
+    other[0].pause(); other[1].pause();
+    document.getElementById('glIdle').classList.toggle('main',which==='idle');
+    document.getElementById('glTalk').classList.toggle('main',which==='talk');
+    lastC=-1;lastM=-1;
+  }
+  document.getElementById('glIdle').addEventListener('click',function(){start('idle');});
+  document.getElementById('glTalk').addEventListener('click',function(){start('talk');});
+  [].forEach.call(document.querySelectorAll('.sw'),function(b){
+    b.addEventListener('click',function(){
+      [].forEach.call(document.querySelectorAll('.sw'),function(x){x.classList.remove('on');});
+      b.classList.add('on');
+      var v=b.getAttribute('data-bg').split(',');
+      bg=[v[0]/255,v[1]/255,v[2]/255];
+    });
+  });
+  start('idle');
+  draw();
 })();
 </script>
 </body>

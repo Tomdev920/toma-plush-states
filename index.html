@@ -45,7 +45,7 @@ button:active{transform:translateY(1px)}
 .num{flex:0 0 22px;width:22px;height:22px;border-radius:50%;background:var(--sand);color:var(--green2);
   font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
 .card h3{margin:0;font-size:15px;font-weight:700}
-.card video{width:100%;height:auto;display:block;border-radius:14px;background:#2ecc40}
+.card video{width:auto;max-width:100%;height:420px;max-height:58vh;margin:0 auto;display:block;border-radius:14px;background:#2ecc40}
 .meta{margin:8px 0 0;font-size:12px;color:var(--ink2)}
 .note{margin:6px 0 0;font-size:13px}
 .dl{display:inline-block;margin-top:9px;font-size:12px;font-weight:600;color:var(--green2);
@@ -111,8 +111,8 @@ li{font-size:13.5px;margin-bottom:6px}
     <tr><th></th><th>وضع السكوت</th><th>وضع الكلام</th></tr>
     <tr><td>أول فريم</td><td colspan="2">نفس الفريم بالظبط (فريم 3 من الأصل = 0.125 ث)</td></tr>
     <tr><td>نقطة اللف</td><td>فريم 21 ← 3</td><td>فريم 161 ← 3</td></tr>
-    <tr><td>الفرق عند اللف</td><td class="mono">0.4 / 255</td><td class="mono">1.5 / 255</td></tr>
-    <tr><td>الفرق عند التبديل</td><td colspan="2">آخر فريم كلام ← أول فريم سكوت: <span class="mono">1.5 / 255</span> — مش باين</td></tr>
+    <tr><td>الفرق عند اللف</td><td>0.4 من 255</td><td>1.5 من 255</td></tr>
+    <tr><td>الفرق عند التبديل</td><td colspan="2">آخر فريم كلام ← أول فريم سكوت: 1.5 من 255 — مش باين</td></tr>
   </table>
   <p class="muted">المقياس ده متوسط فرق البكسل في وشه وجسمه. أقل من 2 من 255 يعني مفيش قفزة تشوفها.</p>
 </section>
@@ -132,7 +132,7 @@ li{font-size:13.5px;margin-bottom:6px}
   <ul>
     <li>الأصل 8 ثواني و192 فريم. الكلام بيبدأ عند 2.30 ث ويخلص عند 6.55 ث.</li>
     <li>اتشال 2.25 ث سكات من الأول و1.45 ث من الآخر.</li>
-    <li>فيه سكتة 0.61 ث في نص الكلام (بين 3.67 و4.29) — سيبتها، دي نفسه بياخدها قبل الجملة التانية.</li>
+    <li>فيه سكتة 0.61 ث في نص الكلام (بين 3.67 و4.29) — سيبتها، دي وقفته قبل الجملة التانية.</li>
     <li>وضع السكوت من الفريم 3 لـ 21: الفترة اللي هو واقف فيها ساكت قبل ما يبدأ يتكلم.</li>
     <li>وضع الكلام من الفريم 3 لـ 161: بيبدأ وينتهي على نفس الوقفة، عشان يلف على نفسه من غير ما ينط.</li>
   </ul>

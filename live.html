@@ -75,120 +75,165 @@ li{font-size:13.5px;margin-bottom:6px}
 <header class="head">
   <div class="fact">720×1280 · 24 إطار/ثانية · معاينة واحدة</div>
   <h1>تومة: سكوت وكلام في معاينة واحدة</h1>
-  <p class="intro">الشخصية بتسكت شوية، وبعدين تتكلم، وبعدين ترجع تسكت — على طول.
-  الوصلة على <b>فريم 47</b>: آخر فريم سكوت هو أول فريم كلام، وآخر فريم كلام هو أول فريم سكوت.
-  الرمش جوّه السكوت.</p>
+  <p class="intro">الصفحة بتبدأ على <b>كلام 2 ثانية</b>: الشخصية بتسكت لفّتين، وبعدين تتكلم لفة كاملة مدتها 2 ثانية،
+  وبعدين ترجع تسكت. الوصلة على فريم 47 زي ما اتفقنا، والرمش جوّه السكوت.</p>
 </header>
 
 <section class="demo">
   <div class="stage">
-    <video id="v-one" src="combined.mp4" muted loop playsinline autoplay preload="auto"></video>
-    <video id="v-idle" src="idle-a.mp4" muted loop playsinline preload="auto" style="display:none"></video>
-    <video id="v-talk" src="talk-a.mp4" muted loop playsinline preload="auto" style="display:none"></video>
+    <video id="v-spd" src="talk-2s-speed.mp4" muted playsinline preload="auto"></video>
+    <video id="v-win" src="talk-2s-window.mp4" muted playsinline preload="none"></video>
+    <video id="v-long" src="talk-a.mp4" muted playsinline preload="none"></video>
+    <video id="v-one" src="combined.mp4" muted loop playsinline preload="none"></video>
+    <video id="v-idle" src="idle-a.mp4" muted playsinline preload="auto"></video>
   </div>
   <div class="controls">
-    <button id="b-snd">شغّل بالصوت</button>
-    <button id="b-mode">جرّبها زي التطبيق (ملفين)</button>
-    <button id="b-done" disabled>الكلام خلص</button>
+    <button id="b-mode">غيّر وضع الكلام</button>
   </div>
-  <p class="muted" style="text-align:center">السكوت 4.33 ثانية (لفّتين) · الكلام 9.17 ثانية · الدورة 13.5 ثانية.</p>
+  <div class="controls">
+    <button id="b-done">الكلام خلص (بيكمّل اللفة)</button>
+    <button id="b-stop">وقّف فورًا</button>
+    <button id="b-snd">شغّل الصوت</button>
+  </div>
   <p id="st" class="muted" style="text-align:center"></p>
 </section>
 
 <section>
-  <h2>إيه اللي بتشوفه</h2>
-  <p><b>الوضع الأول (الافتراضي):</b> ملف واحد فيه السكوت والكلام ورا بعض، فمستحيل يحصل أي تقطيع من المتصفح.
-  ده اللي بيوريك شكل الشخصية وهي بتتنقل بين الوضعين.</p>
-  <p><b>«زي التطبيق»:</b> بيشغّل نفس الملفين اللي هما في التطبيق (idle-a.mp4 وtalk-a.mp4) وبيبدّل بينهم
-  عند آخر فريم بالظبط — نفس اللي هيحصل في التطبيق، من غير أي بليند.</p>
-  <p class="muted">على الموبايل الصوت مقفول في الأول (المتصفحات بتمنع التشغيل التلقائي بالصوت) — دوس «شغّل بالصوت».</p>
-  <a class="dl" href="combined.mp4" download>combined.mp4</a>
-  <a class="dl" href="idle-a.mp4" download>idle-a.mp4</a>
-  <a class="dl" href="talk-a.mp4" download>talk-a.mp4</a>
-  <a class="dl" href="index.html">الصفحة التفصيلية</a>
+  <h2>الأزرار</h2>
+  <p><b>«وقّف فورًا»:</b> بيقطع على السكوت في نفس اللحظة، في كل الأوضاع. ده اللي بيضمن إن مفيش انتظار.</p>
+  <p><b>«الكلام خلص»:</b> الخروج الطبيعي — بيسيب اللفة الحالية تخلص على فريم 47 وبعدها سكوت.
+  بيبقى مفعّل بس وقت الكلام، ولو الكلام لسه ما بدأش مكتوب في السطر تحت إنه مستني.</p>
+  <p class="muted">الصوت مقفول في الأول (المتصفحات بتمنع التشغيل التلقائي بالصوت) — دوس «شغّل الصوت».</p>
 </section>
 
 <section>
-  <h2>الأرقام</h2>
+  <h2>الأوضاع وأرقامها</h2>
   <table>
-    <tr><td>السكوت</td><td>2.21 ث للفّة · بيتشغل لفّتين = 4.33 ث</td></tr>
-    <tr><td>الكلام</td><td>9.21 ث للفّة · بيتشغل لفّة واحدة = 9.17 ث</td></tr>
-    <tr><td>الدورة الكاملة</td><td>13.5 ث</td></tr>
-    <tr><td>المرساة</td><td>فريم 47 (آخر فريم بُق مقفول)</td></tr>
-    <tr><td>الوصلة سكوت ← كلام</td><td>0.54 من 255 (فرق ضغط)</td></tr>
-    <tr><td>الوصلة كلام ← سكوت</td><td>0.62 من 255 (فرق ضغط)</td></tr>
+    <tr><th>الوضع</th><th>اللفة</th><th>أقصى خروج</th></tr>
+    <tr><td>كلام 2 ث (سرعة ×4.6)</td><td>2.00 ث · 48 فريم · 110.5 فريم/ث من الأصل</td><td>2.0 ث</td></tr>
+    <tr><td>كلام 2 ث (طبيعي)</td><td>1.96 ث · 47 فريم · فريمات 48–71 لقدام وورا</td><td>1.96 ث</td></tr>
+    <tr><td>كلام 9.2 ث (زي الأول)</td><td>9.21 ث · 221 فريم</td><td>9.2 ث</td></tr>
+    <tr><td>ملف واحد</td><td>13.5 ث للدورة</td><td>فوري</td></tr>
   </table>
+  <table style="margin-top:10px">
+    <tr><th>الوصلة</th><th>سرعة</th><th>طبيعي</th></tr>
+    <tr><td>سكوت ← كلام</td><td>1.33</td><td>1.29</td></tr>
+    <tr><td>كلام ← سكوت</td><td>1.40</td><td>1.31</td></tr>
+    <tr><td>فرق اللف</td><td>0.71</td><td>0.56</td></tr>
+    <tr><td>خطوة الفريم (متوسط / أقصى)</td><td>1.62 / 4.53 — سريع</td><td>0.36 / 2.51</td></tr>
+  </table>
+  <p class="muted">كل الأرقام من 255. «سرعة» معناها الحركة نفسها بقت 4.6 أسرع — الخطوة الوسطى بقت 1.62 بدل 0.29،
+  وده اللي بيخليها تبان مستعجلة. «طبيعي» الحركة بسرعتها الأصلية بس اللفة أقصر (1 ثانية رايح و1 ثانية راجع).</p>
+</section>
+
+<section>
+  <h2>ليه ويندو قدام بس مش ينفع</h2>
+  <p>ويندو 2 ثانية قدام بس (فريمات 48–95) وصلته من جوّه 2.40، بس لما يخلص على فريم 95 ويرجع للسكوت
+  الوصلة تبقى <b>5.22</b> — باينة جداً. عشان كده النسخة الطبيعية معمولة لوب عكسي على 24 فريم (48–71)،
+  فبترجع على نفس المسار وتقف على فريم 48 اللي فرقه عن السكوت 1.29 بس.</p>
+</section>
+
+<section>
+  <h2>الملفات</h2>
+  <a class="dl" href="talk-2s-speed.mp4" download>talk-2s-speed.mp4</a>
+  <a class="dl" href="talk-2s-window.mp4" download>talk-2s-window.mp4</a>
+  <a class="dl" href="talk-a.mp4" download>talk-a.mp4</a>
+  <a class="dl" href="idle-a.mp4" download>idle-a.mp4</a>
+  <a class="dl" href="combined.mp4" download>combined.mp4</a>
+  <a class="dl" href="index.html">الصفحة التفصيلية</a>
 </section>
 
 </div>
 
 <script>
 (function(){
-  var one=document.getElementById('v-one'), vi=document.getElementById('v-idle'), vt=document.getElementById('v-talk');
-  var sndBtn=document.getElementById('b-snd'), modeBtn=document.getElementById('b-mode'), st=document.getElementById('st'), doneBtn=document.getElementById('b-done');
-  var modes=['one','two','pp'], mi=0, sound=false, passes=0, speechTimer=null, inTalk=false, exiting=false;
+  var V={ spd:document.getElementById('v-spd'), win:document.getElementById('v-win'),
+          long:document.getElementById('v-long'), one:document.getElementById('v-one'),
+          idle:document.getElementById('v-idle') };
+  var modeBtn=document.getElementById('b-mode'), doneBtn=document.getElementById('b-done'),
+      stopBtn=document.getElementById('b-stop'), sndBtn=document.getElementById('b-snd'), st=document.getElementById('st');
+  var MODES=[
+    {k:'spd', name:'كلام 2 ث (سرعة ×4.6)', exit:'أقصى خروج 2.0 ث'},
+    {k:'win', name:'كلام 2 ث (طبيعي)', exit:'أقصى خروج 1.96 ث'},
+    {k:'long', name:'كلام 9.2 ث (زي الأول)', exit:'أقصى خروج 9.2 ث'},
+    {k:'one', name:'ملف واحد', exit:'الخروج فوري'}
+  ];
+  var mi=0, phase='idle', passes=0, sound=false, exiting=false, timer=null;
 
-  function m(){ return modes[mi]; }
+  function cur(){ return MODES[mi]; }
+  function only(k){
+    for(var id in V){ V[id].style.display = (id===k) ? 'block' : 'none'; V[id].muted=!sound; }
+  }
+  function clearT(){ if(timer){ clearTimeout(timer); timer=null; } }
+  function stopAll(){ for(var id in V){ V[id].pause(); V[id].loop=false; } clearT(); }
   function paint(){
-    var k=m();
-    one.style.display = k==='one' ? 'block' : 'none';
-    vi.style.display  = k==='one' ? 'none' : 'block';
-    vt.style.display  = k==='one' ? 'none' : 'block';
-    one.muted=!sound; vi.muted=!sound; vt.muted=!sound;
-    modeBtn.textContent = k==='one' ? 'جرّبها زي التطبيق (ملفين)'
-                        : (k==='two' ? 'كلام مستمر (لوب عكسي + خروج)' : 'رجّع الملف الواحد');
-    sndBtn.textContent = sound ? 'اسكت الصوت' : 'شغّل بالصوت';
-    if(k==='one'){ st.textContent='ملف واحد — مستحيل يحصل تقطيع. «الكلام خلص» بيعمل قطع فوري.'; }
-    else if(k==='two'){ st.textContent='ملفين، تبديل عند آخر فريم. «الكلام خلص» بيقصّر الخروج.'; }
-  }
-  function clearT(){ if(speechTimer){ clearTimeout(speechTimer); speechTimer=null; } }
-  function playIdle(){
-    inTalk=false; exiting=false; doneBtn.disabled=true;
-    clearT(); vt.pause(); vt.loop=false; vt.currentTime=0;
-    vi.currentTime=0; vi.play().catch(function(){});
-    if(m()==='pp'){ st.textContent='سكوت…'; }
-  }
-  function playTalk(){
-    inTalk=true; exiting=false; doneBtn.disabled=false;
-    vi.pause(); vi.currentTime=0;
-    vt.currentTime=0; vt.loop = (m()==='pp');
-    vt.play().catch(function(){}); clearT();
-    if(m()==='pp'){
-      st.textContent='كلام مستمر… الفيديو بيلف عكسي طول ما الكلام شغال';
-      speechTimer=setTimeout(function(){
-        vt.loop=false;
-        st.textContent='خلص الكلام — بينهي اللفة (لحد فريم 47) وبعدها سكوت';
-      },14000);
-    }
-  }
-  function restart(){
-    if(m()==='one'){ clearT(); one.currentTime=0; one.play().catch(function(){}); }
-    else { passes=0; playIdle(); }
-  }
-  vi.loop=false; vt.loop=false;
-  vi.addEventListener('ended',function(){
-    if(m()==='one') return;
-    passes++;
-    if(passes<2){ vi.currentTime=0; vi.play().catch(function(){}); }
-    else { passes=0; playTalk(); }
-  });
-  vt.addEventListener('ended',function(){ if(m()!=='one') playIdle(); });
-
-  doneBtn.onclick=function(){
-    if(!inTalk || exiting) return;
-    exiting=true; doneBtn.disabled=true;
-    if(m()==='one'){
-      one.currentTime=0; one.play().catch(function(){});
-      inTalk=false; exiting=false;
-      st.textContent='الكلام خلص — قطع فوري لسكوت (من غير خروج)';
+    var m=cur();
+    modeBtn.textContent = 'الوضع: ' + m.name + ' — دوس تغيير';
+    sndBtn.textContent = sound ? 'اسكت الصوت' : 'شغّل الصوت';
+    if(m.k==='one'){
+      doneBtn.disabled=false;
+      st.textContent = 'ملف واحد: مستحيل يحصل تقطيع. «وقّف فورًا» بيرجع من أول الملف (بداية السكوت)، و«الكلام خلص» بيعمل نفس الحاجة هنا.';
+    } else if(phase==='talk'){
+      doneBtn.disabled = exiting;
+      st.textContent = exiting ? 'الكلام خلص — بيكمّل اللفة لحد فريم 47 وبعدها سكوت (' + m.exit + ')'
+                               : 'كلام شغال — ' + m.exit;
     } else {
-      vt.loop=false;
-      st.textContent='الكلام خلص — بيخرج من مكانه ده، بيكمّل لحد فريم 47 وبعدها سكوت';
+      doneBtn.disabled=true;
+      st.textContent = 'سكوت… الكلام هينزل لوحده بعد لفّتين. «الكلام خلص» مستني الكلام يبدأ، «وقّف فورًا» شغال.';
     }
+  }
+  function goIdle(){
+    stopAll(); phase='idle'; passes=0; exiting=false;
+    only('idle'); V.idle.currentTime=0; V.idle.play().catch(function(){});
+    paint();
+  }
+  function goTalk(){
+    var m=cur(); if(m.k==='one'){ return; }
+    stopAll(); phase='talk'; exiting=false;
+    var v=V[m.k];
+    only(m.k); v.currentTime=0; v.loop=true; v.play().catch(function(){});
+    paint();
+    timer=setTimeout(function(){ graceful(); }, 14000);
+  }
+  function graceful(){
+    var m=cur();
+    if(m.k==='one'){ instant(); return; }
+    if(phase!=='talk' || exiting) return;
+    exiting=true; V[m.k].loop=false; paint();
+  }
+  function instant(){
+    stopAll(); exiting=false;
+    if(cur().k==='one'){ V.one.currentTime=0; only('one'); V.one.play().catch(function(){}); phase='idle'; paint(); return; }
+    goIdle();
+  }
+  V.idle.addEventListener('ended', function(){
+    if(cur().k==='one') return;
+    if(phase!=='idle') return;
+    passes++;
+    if(passes<2){ V.idle.currentTime=0; V.idle.play().catch(function(){}); }
+    else { goTalk(); }
+  });
+  ['spd','win','long'].forEach(function(k){
+    V[k].addEventListener('ended', function(){
+      if(cur().k!==k) return;
+      if(phase==='talk'){ goIdle(); }
+    });
+  });
+  modeBtn.onclick=function(){
+    mi=(mi+1)%MODES.length;
+    if(cur().k==='one'){ stopAll(); only('one'); V.one.currentTime=0; V.one.play().catch(function(){}); phase='idle'; paint(); }
+    else { goIdle(); }
   };
-  sndBtn.onclick=function(){ sound=!sound; paint(); if(m()==='one'){ one.play().catch(function(){}); } else { restart(); } };
-  modeBtn.onclick=function(){ mi=(mi+1)%3; paint(); restart(); };
-  paint(); one.play().catch(function(){});
+  doneBtn.onclick=function(){ graceful(); };
+  stopBtn.onclick=function(){ instant(); };
+  sndBtn.onclick=function(){ sound=!sound; paint();
+    if(cur().k==='one'){ V.one.play().catch(function(){}); }
+    else if(phase==='talk'){ V[cur().k].play().catch(function(){}); }
+    else { V.idle.play().catch(function(){}); }
+  };
+  only('idle'); V.idle.play().catch(function(){});
+  paint();
+  goIdle();
 })();
 </script>
 </body>

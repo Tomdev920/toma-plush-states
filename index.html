@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>تومة: وضع السكوت ووضع الكلام</title>
+<style>
+@font-face{font-family:'Cairo';font-style:normal;font-weight:200 900;font-display:swap;src:url('./cairo-arabic.woff2') format('woff2');}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:200 900;font-display:swap;src:url('./cairo-latin.woff2') format('woff2');}
+:root{
+  --cream:#FCFAF5; --ink:#251f21; --ink2:#585254; --muted:#8B927F;
+  --green:#3E4A33; --green2:#4E5C42; --hair:#eae9ea; --card:#fff; --sand:#F4F0E6; --sand2:#EFEAD9;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--cream);color:var(--ink);line-height:1.8;
+  font-family:'Cairo','Segoe UI',system-ui,Tahoma,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:720px;margin:0 auto;padding:24px 16px 56px}
+header.head{margin-bottom:22px}
+h1{font-size:24px;line-height:1.5;margin:0 0 8px;font-weight:800}
+.fact{display:inline-block;font-size:12px;color:var(--green2);background:var(--sand);border-radius:999px;padding:3px 11px;margin:0 0 12px}
+.intro{font-size:14.5px;margin:0}
+section{margin:0 0 30px}
+h2{font-size:18px;margin:0 0 12px;font-weight:700}
+p{margin:0 0 10px;font-size:14px}
+.muted{color:var(--muted);font-size:12.5px}
+
+/* stage */
+.demo{max-width:420px;margin:0 auto}
+.stage{position:relative;height:520px;max-height:70vh;border-radius:20px;overflow:hidden;background:#2f8f4e;border:1px solid var(--hair)}
+.stage video{position:absolute;inset:0;margin:auto;height:100%;width:auto;max-width:100%;object-fit:contain;display:none}
+.stage video.is-on{display:block}
+.controls{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+button{font-family:inherit;font-size:13.5px;font-weight:600;color:var(--green2);background:var(--card);
+  border:1px solid #E8E3D6;border-radius:12px;padding:9px 14px;cursor:pointer}
+button.main{color:#fff;background:var(--green);border-color:var(--green)}
+button:active{transform:translateY(1px)}
+
+/* cards */
+.grid{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:620px){.grid{grid-template-columns:1fr 1fr}}
+.card{border:1px solid var(--hair);border-radius:18px;padding:12px;background:var(--card)}
+.card-head{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.num{flex:0 0 22px;width:22px;height:22px;border-radius:50%;background:var(--sand);color:var(--green2);
+  font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.card h3{margin:0;font-size:15px;font-weight:700}
+.card video{width:100%;height:auto;display:block;border-radius:14px;background:#2f8f4e}
+.meta{margin:8px 0 0;font-size:12px;color:var(--ink2)}
+.note{margin:6px 0 0;font-size:13px}
+.dl{display:inline-block;margin-top:9px;font-size:12px;font-weight:600;color:var(--green2);
+  background:var(--sand);border-radius:9px;padding:5px 10px;text-decoration:none;direction:ltr}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:4px}
+th,td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--hair);vertical-align:top}
+th{font-size:12px;color:var(--muted);font-weight:600}
+td:first-child{color:var(--ink2);white-space:nowrap}
+.mono{direction:ltr;display:inline-block;font-variant-numeric:tabular-nums}
+ul{margin:0;padding-inline-start:18px}
+li{font-size:13.5px;margin-bottom:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="head">
+  <div class="fact">720×1280 · 24 إطار/ثانية · حلقتين</div>
+  <h1>تومة: وضع السكوت ووضع الكلام</h1>
+  <p class="intro">وضعين للشخصية، كل واحد بيلف على نفسه لوحده. الاتنين بيبدأوا من نفس الفريم بالظبط،
+  عشان لما التطبيق يبدّل بينهم ميبانش فيه قطع.</p>
+</header>
+
+<section class="demo">
+  <div class="stage">
+    <video id="vIdle" src="idle.mp4" muted loop playsinline autoplay preload="auto"></video>
+    <video id="vTalk" src="talk.mp4" muted loop playsinline preload="auto"></video>
+  </div>
+  <div class="controls">
+    <button id="btnIdle" class="main">وضع السكوت</button>
+    <button id="btnTalk">وضع الكلام</button>
+    <button id="btnSound">صوت الكلام</button>
+  </div>
+  <p class="muted">التبديل هنا مفاجئ من غير فيد، زي ما التطبيق بيعمله بالظبط.</p>
+</section>
+
+<section>
+  <h2>الحلقتين</h2>
+  <div class="grid">
+
+    <article class="card">
+      <div class="card-head"><span class="num">1</span><h3>وضع السكوت</h3></div>
+      <video src="idle.mp4" muted loop playsinline autoplay preload="auto"></video>
+      <p class="meta">0.79 ثانية · 19 فريم · من غير صوت</p>
+      <p class="note">حركة خفيفة جدًا، هو واقف ساكت. بيلف من فريم 21 على فريم 3.</p>
+      <a class="dl" href="idle.mp4" download>idle.mp4</a>
+    </article>
+
+    <article class="card">
+      <div class="card-head"><span class="num">2</span><h3>وضع الكلام</h3></div>
+      <video src="talk.mp4" muted loop playsinline autoplay preload="auto"></video>
+      <p class="meta">6.63 ثانية · 159 فريم · فيه صوت الكلام</p>
+      <p class="note">بيبدأ من نفس وقفة السكوت، بياخد 2.15 ث يستعد ويلف لجسمه، بيتكلم، وبيرجع لنفس الوقفة.</p>
+      <a class="dl" href="talk.mp4" download>talk.mp4</a>
+    </article>
+
+  </div>
+</section>
+
+<section>
+  <h2>أرقام التبديل</h2>
+  <table>
+    <tr><th></th><th>وضع السكوت</th><th>وضع الكلام</th></tr>
+    <tr><td>أول فريم</td><td colspan="2">نفس الفريم بالظبط (فريم 3 من الأصل = 0.125 ث)</td></tr>
+    <tr><td>نقطة اللف</td><td>فريم 21 ← 3</td><td>فريم 161 ← 3</td></tr>
+    <tr><td>الفرق عند اللف</td><td class="mono">0.4 / 255</td><td class="mono">1.5 / 255</td></tr>
+    <tr><td>الفرق عند التبديل</td><td colspan="2">آخر فريم كلام ← أول فريم سكوت: <span class="mono">1.5 / 255</span> — مش باين</td></tr>
+  </table>
+  <p class="muted">المقياس ده متوسط فرق البكسل في وشه وجسمه. أقل من 2 من 255 يعني مفيش قفزة تشوفها.</p>
+</section>
+
+<section>
+  <h2>الفيديو كامل بعد قص السكات</h2>
+  <article class="card">
+    <video src="clip.mp4" muted loop playsinline controls preload="metadata"></video>
+    <p class="meta">4.38 ثانية · 105 فريم · بيتشغل مرة واحدة</p>
+    <p class="note">نفس المقصوص من غير لف، لو حبيت تشغّله كلام عادي.</p>
+    <a class="dl" href="clip.mp4" download>clip.mp4</a>
+  </article>
+</section>
+
+<section>
+  <h2>إزاي اتعمل</h2>
+  <ul>
+    <li>الأصل 8 ثواني و192 فريم. الكلام بيبدأ عند 2.30 ث ويخلص عند 6.55 ث.</li>
+    <li>اتشال 2.25 ث سكات من الأول و1.45 ث من الآخر.</li>
+    <li>فيه سكتة 0.61 ث في نص الكلام (بين 3.67 و4.29) — سيبتها، دي نفسه بياخدها قبل الجملة التانية.</li>
+    <li>وضع السكوت من الفريم 3 لـ 21: الفترة اللي هو واقف فيها ساكت قبل ما يبدأ يتكلم.</li>
+    <li>وضع الكلام من الفريم 3 لـ 161: بيبدأ وينتهي على نفس الوقفة، عشان يلف على نفسه من غير ما ينط.</li>
+  </ul>
+  <p class="muted">الخلفية الخضرا دي شاشة كروما، مش جزء من الشخصية.</p>
+</section>
+
+</div>
+
+<script>
+(function(){
+  var vIdle=document.getElementById('vIdle'), vTalk=document.getElementById('vTalk');
+  var bIdle=document.getElementById('btnIdle'), bTalk=document.getElementById('btnTalk'), bSnd=document.getElementById('btnSound');
+  function show(which){
+    if(which==='idle'){
+      vTalk.classList.remove('is-on'); vTalk.pause();
+      vIdle.classList.add('is-on'); vIdle.play();
+      bIdle.classList.add('main'); bTalk.classList.remove('main');
+    } else {
+      vIdle.classList.remove('is-on'); vIdle.pause();
+      vTalk.classList.add('is-on'); vTalk.play();
+      bTalk.classList.add('main'); bIdle.classList.remove('main');
+    }
+  }
+  bIdle.addEventListener('click',function(){ show('idle'); });
+  bTalk.addEventListener('click',function(){ show('talk'); });
+  bSnd.addEventListener('click',function(){
+    show('talk');
+    vTalk.muted = !vTalk.muted;
+    bSnd.textContent = vTalk.muted ? 'صوت الكلام' : 'اسكت الصوت';
+  });
+  vIdle.classList.add('is-on');
+  vIdle.play().catch(function(){});
+})();
+</script>
+</body>
+</html>

@@ -68,20 +68,22 @@ li{font-size:13.5px;margin-bottom:6px}
 .still span{display:block;font-size:11.5px;color:var(--muted);text-align:center;margin-top:5px}
 </style>
 </head>
+</head>
 <body>
 <div class="wrap">
 
 <header class="head">
-  <div class="fact">720×1280 · 24 إطار/ثانية · عادي وعكسي · مات</div>
+  <div class="fact">720×1280 · 24 إطار/ثانية · لوب عكسي · مات</div>
   <h1>تومة: وضع السكوت ووضع الكلام</h1>
-  <p class="intro">وضعين للشخصية، وكل وضع بنسختين: «عادي» بيلف من الآخر على الأول، و«عكسي» بيمشي لقدام
-  وبعدين يرجع لورا، فمفيش نقطة قطع أصلاً. وضع الكلام بيبدأ من أول كلمة.</p>
+  <p class="intro">وضع السكوت عين مفتوحة من غير رمش خالص، ووضع الكلام بيبدأ من أول لحظة البق بيتحرك فيها.
+  الاتنين لوب عكسي، ومفيش نقطة قطع في أي واحد منهم. تحت كل وضع أرقامه، وكمان الفرق بالظبط بين
+  آخر فريم سكوت وأول فريم كلام.</p>
 </header>
 
 <section class="demo">
   <div class="stage">
     <video id="v-idle" src="idle.mp4" muted loop playsinline preload="auto"></video>
-    <video id="v-idle-pp" src="idle-pingpong.mp4" muted loop playsinline preload="none"></video>
+    <video id="v-idle-open" src="idle-open.mp4" muted loop playsinline preload="none"></video>
     <video id="v-talk" src="talk.mp4" muted loop playsinline preload="none"></video>
     <video id="v-talk-pp" src="talk-pingpong.mp4" muted loop playsinline preload="none"></video>
   </div>
@@ -90,11 +92,11 @@ li{font-size:13.5px;margin-bottom:6px}
     <button id="b-talk">وضع الكلام</button>
   </div>
   <div class="controls">
-    <button id="b-fwd" class="main">عادي</button>
-    <button id="b-rev">عكسي</button>
+    <button id="b-fwd" class="main">هادي</button>
+    <button id="b-rev">متصل حرفياً</button>
     <button id="b-snd">صوت الكلام</button>
   </div>
-  <p class="muted" style="text-align:center">التبديل بين الوضعين هنا مفاجئ من غير فيد، زي ما التطبيق بيعمله.</p>
+  <p class="muted" style="text-align:center">التبديل بين الوضعين هنا مفاجئ من غير بليند، زي ما التطبيق بيعمله دلوقتي، عشان تشوف الفرق بعينك.</p>
 </section>
 
 <section>
@@ -102,20 +104,24 @@ li{font-size:13.5px;margin-bottom:6px}
   <div class="duo">
     <figure>
       <video src="idle.mp4" muted loop playsinline autoplay preload="auto"></video>
-      <figcaption>عادي</figcaption>
-      <p class="sub">1.79 ث · 43 فريم</p>
+      <figcaption>سكوت هادي</figcaption>
+      <p class="sub">1.58 ث · 38 فريم</p>
     </figure>
     <figure>
-      <video src="idle-pingpong.mp4" muted loop playsinline autoplay preload="metadata"></video>
-      <figcaption>عكسي</figcaption>
-      <p class="sub">3.50 ث · 84 فريم</p>
+      <video src="idle-open.mp4" muted loop playsinline autoplay preload="metadata"></video>
+      <figcaption>سكوت متصل حرفياً</figcaption>
+      <p class="sub">0.63 ث · 15 فريم</p>
     </figure>
   </div>
-  <p class="meta">فيه غمضة عين. العادي بيلف من فريم 50 على 8، والعكسي بيمشي 8→50 وبعدين يرجع 50→8.</p>
+  <p class="meta">الهادي من فريم 4 لـ 23: عين مفتوحة، بق مقفول، حركة تنفّس خفيفة، لوب عكسي.
+  المتصل من فريم 46 لـ 53 — بس البق في الأصل بيفتح من فريم 48، فالسكوت ده بقُّه مفتوح.</p>
+  <p class="note">الرمش اتشال من الاتنين. النسخة القديمة اللي كانت بترمش مرفوضة ومش موجودة في الصفحة.</p>
   <a class="dl" href="idle.mp4" download>idle.mp4</a>
-  <a class="dl" href="idle-pingpong.mp4" download>idle-pingpong.mp4</a>
   <a class="dl" href="idle-matte.mp4" download>idle-matte.mp4</a>
-  <a class="dl" href="idle-pingpong-matte.mp4" download>idle-pingpong-matte.mp4</a>
+  <a class="dl" href="idle.png" download>idle.png</a>
+  <a class="dl" href="idle-open.mp4" download>idle-open.mp4</a>
+  <a class="dl" href="idle-open-matte.mp4" download>idle-open-matte.mp4</a>
+  <a class="dl" href="idle-open.png" download>idle-open.png</a>
 </section>
 
 <section>
@@ -124,35 +130,55 @@ li{font-size:13.5px;margin-bottom:6px}
     <figure>
       <video src="talk.mp4" muted loop playsinline autoplay preload="metadata"></video>
       <figcaption>عادي</figcaption>
-      <p class="sub">4.29 ث · 103 فريم</p>
+      <p class="sub">4.58 ث · 110 فريم</p>
     </figure>
     <figure>
       <video src="talk-pingpong.mp4" muted loop playsinline autoplay preload="metadata"></video>
       <figcaption>عكسي</figcaption>
-      <p class="sub">8.50 ث · 204 فريم</p>
+      <p class="sub">9.08 ث · 218 فريم</p>
     </figure>
   </div>
-  <p class="meta">بيبدأ من أول كلمة (فريم 55) من غير أي مقدمة، ولحد آخر كلمة (فريم 157).</p>
-  <p class="note">في العكسي، الكلام بيتعكس كصورة بس: الصوت قدام وبعدين سكوت، عشان الكلام المعكوس ميطلعش غريب.</p>
+  <p class="meta">بيبدأ من فريم 48، يعني أول فريم البق بيتحرك فيه (الصوت نفسه بيبدأ عند فريم 55)،
+  ولحد فريم 157 = آخر كلمة.</p>
+  <p class="note">في العكسي الصوت مرة واحدة في الأول وبعدين سكوت، عشان الكلام المعكوس ميطلعش غريب.</p>
   <a class="dl" href="talk.mp4" download>talk.mp4</a>
   <a class="dl" href="talk-pingpong.mp4" download>talk-pingpong.mp4</a>
   <a class="dl" href="talk-matte.mp4" download>talk-matte.mp4</a>
   <a class="dl" href="talk-pingpong-matte.mp4" download>talk-pingpong-matte.mp4</a>
+  <a class="dl" href="talk.png" download>talk.png</a>
 </section>
 
 <section>
   <h2>الأرقام</h2>
   <table>
-    <tr><th></th><th>عادي</th><th>عكسي</th></tr>
-    <tr><td>السكوت: الطول</td><td>1.79 ث · 43 فريم</td><td>3.50 ث · 84 فريم</td></tr>
-    <tr><td>السكوت: فرق اللف</td><td>1.35 من 255</td><td>0.31 من 255</td></tr>
-    <tr><td>الكلام: الطول</td><td>4.29 ث · 103 فريم</td><td>8.50 ث · 204 فريم</td></tr>
-    <tr><td>الكلام: فرق اللف</td><td>11.78 من 255 — باين</td><td>2.04 من 255 — مش باين</td></tr>
-    <tr><td>التبديل بين الوضعين</td><td colspan="2">11.33 من 255 — باين، لأن الكلام بقى يبدأ من أول كلمة</td></tr>
-    <tr><td>خطوة فريم عادية</td><td colspan="2">0.13 من 255</td></tr>
+    <tr><th></th><th>القياس</th></tr>
+    <tr><td>السكوت الهادي</td><td>1.58 ث · 38 فريم · فرق اللف 0.46</td></tr>
+    <tr><td>السكوت المتصل</td><td>0.63 ث · 15 فريم · فرق اللف 0.41</td></tr>
+    <tr><td>الكلام عادي</td><td>4.58 ث · 110 فريم</td></tr>
+    <tr><td>الكلام عكسي</td><td>9.08 ث · 218 فريم · فرق اللف 0.74</td></tr>
+    <tr><td>آخر فريم سكوت هادي ← أول فريم كلام</td><td>3.75 من 255 (منطقة الراس 16.8) — باين</td></tr>
+    <tr><td>آخر فريم كلام ← أول فريم سكوت هادي</td><td>3.83 من 255 (منطقة الراس 16.8) — باين</td></tr>
+    <tr><td>آخر فريم سكوت متصل ← أول فريم كلام</td><td>2.24 من 255 (منطقة الراس 10.1) — باين برضه</td></tr>
+    <tr><td>آخر فريم كلام ← أول فريم سكوت متصل</td><td>2.25 من 255 (منطقة الراس 10.0)</td></tr>
+    <tr><td>خطوة فريم عادية</td><td>السكوت 0.16 · الكلام 0.29 (وأقصى خطوة في الكلام 2.71)</td></tr>
   </table>
-  <p class="muted">المقياس متوسط فرق البكسل في وشه وجسمه. العكسي بيلغي فرق اللف خالص لأن الفريمات بترجع
-  على نفس مسارها. اللي بيفضل هو فرق التبديل بين السكوت والكلام، وده حلّه في التطبيق: فيد قصير نص ثانية وقت التبديل.</p>
+  <p class="muted">المقياس متوسط فرق البكسل في الفريم كله، من 255. اللوب العكسي بيلغي فرق اللف خالص
+  (0.4–0.7 يعني مش باين). اللي بيفضل هو فرق التبديل بين السكوت والكلام، وهو مش من الاختيار — سببه الفيديو الأصل.</p>
+</section>
+
+<section>
+  <h2>ليه مش ممكن يتصلوا بالظبط</h2>
+  <p>قاعدة «أول فريم كلام = آخر فريم سكوت» مطلوبة، فقستها فريم فريم على الأصل: البق مقفول لحد
+  <b>فريم 47</b>، وبيبدأ يتحرك من <b>فريم 48</b>. يعني مفيش فريم واحد في الفيديو يكون ساكت وبيتكلم في نفس الوقت.</p>
+  <p>أقل فرق ممكن بين سكوت حقيقي (بق مقفول) وأول الكلام هو <b>1.10 من 255</b> بين فريم 47 وفريم 48 —
+  وده الفريمين الوحيدين الساكتين اللي جنب الكلام (46 و47)، يعني مفيش لوب يتعمل منهم.</p>
+  <p>فالاختيارات الحقيقية تلاتة:</p>
+  <ul>
+    <li><b>سكوت هادي + بليند فريمين في التطبيق (0.08 ثانية):</b> الفرق 3.75 بيتشال بالبليند، والشكل أهدى. ده اللي أنصح بيه.</li>
+    <li><b>سكوت متصل حرفياً:</b> الفرق بينزل لـ 2.24، بس البق بيبقى مفتوح في السكوت.</li>
+    <li><b>إعادة رندر:</b> لو تتحفظ 5–6 فريمات زيادة قبل فريم 48 بنفس وضع السكوت (بق مقفول وراس في نفس مكانها)،
+    ساعتها اللوبين يتوصلوا 0.00 بالظبط.</li>
+  </ul>
 </section>
 
 <section>
@@ -172,30 +198,33 @@ li{font-size:13.5px;margin-bottom:6px}
     <button id="g-talk">وضع الكلام</button>
   </div>
   <div class="controls">
-    <button id="g-fwd" class="main">عادي</button>
-    <button id="g-rev">عكسي</button>
+    <button id="g-fwd" class="main">هادي</button>
+    <button id="g-rev">متصل حرفياً</button>
   </div>
   <p class="muted" style="text-align:center">لو الشفافية مش ظاهرة عندك، الصور الثابتة تحت بتوريك النتيجة.</p>
 
   <div class="stills">
-    <div class="still"><img src="idle.png" alt="وضع السكوت شفاف" /><span>idle.png</span></div>
-    <div class="still"><img src="talk.png" alt="وضع الكلام شفاف" /><span>talk.png</span></div>
+    <div class="still"><img src="idle.png" alt="سكوت هادي شفاف" /><span>idle.png</span></div>
+    <div class="still"><img src="idle-open.png" alt="سكوت متصل شفاف" /><span>idle-open.png</span></div>
+    <div class="still"><img src="talk.png" alt="كلام شفاف" /><span>talk.png</span></div>
   </div>
 
   <table style="margin-top:14px">
-    <tr><th></th><th>السكوت</th><th>الكلام</th></tr>
-    <tr><td>المات عادي</td><td>43 فريم</td><td>103 فريم</td></tr>
-    <tr><td>المات عكسي</td><td>84 فريم</td><td>204 فريم</td></tr>
-    <tr><td>نسبة الجسم الظاهر</td><td>16.9%</td><td>17.1%</td></tr>
+    <tr><th></th><th>الفريمات</th><th>نسبة الجسم الظاهر</th></tr>
+    <tr><td>السكوت الهادي</td><td>38</td><td>16.9%</td></tr>
+    <tr><td>السكوت المتصل</td><td>15</td><td>16.8%</td></tr>
+    <tr><td>الكلام عادي</td><td>110</td><td>17.0%</td></tr>
+    <tr><td>الكلام عكسي</td><td>218</td><td>17.0%</td></tr>
     <tr><td>المقاس</td><td colspan="2">720×1280 · 24 إطار/ثانية · H.264 yuv420p · أبيض = ظاهر، أسود = شفاف</td></tr>
   </table>
   <p class="muted">المفتاح: chromakey ‎0x24C954 بمقاس 0.05 وبليند 0.01، من غير despill، وبعدها تقليص الألفا 2 بكسل.
   التقليص ده اللي بيشيل الهالة الخضرا وبيسيب الكريبر أخضر زي ما هو.</p>
   <a class="dl" href="idle-matte.mp4" download>idle-matte.mp4</a>
+  <a class="dl" href="idle-open-matte.mp4" download>idle-open-matte.mp4</a>
   <a class="dl" href="talk-matte.mp4" download>talk-matte.mp4</a>
-  <a class="dl" href="idle-pingpong-matte.mp4" download>idle-pingpong-matte.mp4</a>
   <a class="dl" href="talk-pingpong-matte.mp4" download>talk-pingpong-matte.mp4</a>
   <a class="dl" href="idle.png" download>idle.png</a>
+  <a class="dl" href="idle-open.png" download>idle-open.png</a>
   <a class="dl" href="talk.png" download>talk.png</a>
 </section>
 
@@ -211,32 +240,38 @@ li{font-size:13.5px;margin-bottom:6px}
 <section>
   <h2>إزاي اتعمل</h2>
   <ul>
-    <li>الأصل 8 ثواني و192 فريم. الكلام بيبدأ عند 2.30 ث (فريم 55) ويخلص عند 6.55 ث (فريم 157).</li>
-    <li>وضع السكوت من الفريم 8 لـ 50: فيه غمضة العين (فريم 24-45 في الأصل).</li>
-    <li>وضع الكلام من فريم 55 لـ 157: من أول كلمة لآخر كلمة، من غير مقدمة.</li>
+    <li>الأصل 8 ثواني و192 فريم. العين مقفولة من فريم 24 لـ 45، والبُق مقفول لحد فريم 47 وبيتحرك من 48،
+    والكلام بيخلص عند فريم 157 (6.55 ث).</li>
+    <li>السكوت الهادي: فريمات 4–23 بس (قبل الغمضة)، لوب عكسي 38 فريم.</li>
+    <li>السكوت المتصل: فريمات 46–53، لوب عكسي 15 فريم — أقرب حاجة للكلام.</li>
+    <li>الكلام: فريمات 48–157 (110 فريم)، والعكسي بيزيد عليها الرجوع على نفس المسار = 218 فريم.</li>
     <li>العكسي: الفريمات لقدام لحد الآخر وبعدين ترجع على نفس مسارها من غير تكرار آخر فريم.</li>
   </ul>
-  <p class="muted">الخلفية الخضرا دي شاشة كروما، مش جزء من الشخصية.</p>
+  <p class="muted">الخلفية الخضرا دي شاشة كروما، مش جزء من الشخصية. الكريبر الأخضر زي ما هو.</p>
 </section>
 
 </div>
 
 <video id="c-idle" src="idle.mp4" muted loop playsinline preload="none" style="display:none"></video>
-<video id="c-idle-pp" src="idle-pingpong.mp4" muted loop playsinline preload="none" style="display:none"></video>
+<video id="c-idle-open" src="idle-open.mp4" muted loop playsinline preload="none" style="display:none"></video>
 <video id="c-talk" src="talk.mp4" muted loop playsinline preload="none" style="display:none"></video>
 <video id="c-talk-pp" src="talk-pingpong.mp4" muted loop playsinline preload="none" style="display:none"></video>
 <video id="m-idle" src="idle-matte.mp4" muted loop playsinline preload="none" style="display:none"></video>
-<video id="m-idle-pp" src="idle-pingpong-matte.mp4" muted loop playsinline preload="none" style="display:none"></video>
+<video id="m-idle-open" src="idle-open-matte.mp4" muted loop playsinline preload="none" style="display:none"></video>
 <video id="m-talk" src="talk-matte.mp4" muted loop playsinline preload="none" style="display:none"></video>
 <video id="m-talk-pp" src="talk-pingpong-matte.mp4" muted loop playsinline preload="none" style="display:none"></video>
 
 <script>
 (function(){
-  var stage=document.getElementById('v-idle');
-  var V={ 'idle':document.getElementById('v-idle'), 'idle-pp':document.getElementById('v-idle-pp'),
+  var V={ 'idle':document.getElementById('v-idle'), 'idle-open':document.getElementById('v-idle-open'),
           'talk':document.getElementById('v-talk'), 'talk-pp':document.getElementById('v-talk-pp') };
   var state='idle', ver='fwd';
-  function key(){ return state==='idle' ? (ver==='fwd'?'idle':'idle-pp') : (ver==='fwd'?'talk':'talk-pp'); }
+  function key(){ return state==='idle' ? (ver==='fwd'?'idle':'idle-open') : (ver==='fwd'?'talk':'talk-pp'); }
+  function labels(){
+    var idle = state==='idle';
+    document.getElementById('b-fwd').textContent = idle ? 'هادي' : 'عادي';
+    document.getElementById('b-rev').textContent = idle ? 'متصل حرفياً' : 'عكسي';
+  }
   function show(){
     var k=key();
     for(var id in V){ var v=V[id]; if(id===k){ v.classList.add('is-on'); if(v.readyState===0) v.load(); v.play().catch(function(){}); }
@@ -245,6 +280,7 @@ li{font-size:13.5px;margin-bottom:6px}
     document.getElementById('b-talk').classList.toggle('main',state==='talk');
     document.getElementById('b-fwd').classList.toggle('main',ver==='fwd');
     document.getElementById('b-rev').classList.toggle('main',ver==='rev');
+    labels();
   }
   document.getElementById('b-idle').onclick=function(){ state='idle'; show(); };
   document.getElementById('b-talk').onclick=function(){ state='talk'; show(); };
@@ -261,9 +297,9 @@ li{font-size:13.5px;margin-bottom:6px}
 
 (function(){
   var cv=document.getElementById('glc');
-  var C={ 'idle':document.getElementById('c-idle'), 'idle-pp':document.getElementById('c-idle-pp'),
+  var C={ 'idle':document.getElementById('c-idle'), 'idle-open':document.getElementById('c-idle-open'),
           'talk':document.getElementById('c-talk'), 'talk-pp':document.getElementById('c-talk-pp') };
-  var M={ 'idle':document.getElementById('m-idle'), 'idle-pp':document.getElementById('m-idle-pp'),
+  var M={ 'idle':document.getElementById('m-idle'), 'idle-open':document.getElementById('m-idle-open'),
           'talk':document.getElementById('m-talk'), 'talk-pp':document.getElementById('m-talk-pp') };
   var bg=[252/255,250/255,245/255], state='idle', ver='fwd';
   var gl=cv.getContext('webgl',{antialias:false,alpha:false});
@@ -284,7 +320,7 @@ li{font-size:13.5px;margin-bottom:6px}
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);return t;}
   var tC=tex(), tM=tex();
   gl.uniform1i(uC,0);gl.uniform1i(uM,1);
-  function key(){ return state==='idle' ? (ver==='fwd'?'idle':'idle-pp') : (ver==='fwd'?'talk':'talk-pp'); }
+  function key(){ return state==='idle' ? (ver==='fwd'?'idle':'idle-open') : (ver==='fwd'?'talk':'talk-pp'); }
   function upload(v,t,slot){
     gl.activeTexture(gl.TEXTURE0+slot);gl.bindTexture(gl.TEXTURE_2D,t);
     try{ gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,v); }catch(e){}
@@ -298,6 +334,11 @@ li{font-size:13.5px;margin-bottom:6px}
     gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
     requestAnimationFrame(draw);
   }
+  function labels(){
+    var idle = state==='idle';
+    document.getElementById('g-fwd').textContent = idle ? 'هادي' : 'عادي';
+    document.getElementById('g-rev').textContent = idle ? 'متصل حرفياً' : 'عكسي';
+  }
   function start(){
     var k=key();
     for(var id in C){ if(id!==k){ C[id].pause(); M[id].pause(); } }
@@ -309,6 +350,7 @@ li{font-size:13.5px;margin-bottom:6px}
     document.getElementById('g-talk').classList.toggle('main',state==='talk');
     document.getElementById('g-fwd').classList.toggle('main',ver==='fwd');
     document.getElementById('g-rev').classList.toggle('main',ver==='rev');
+    labels();
     lastC=-1;lastM=-1;
   }
   document.getElementById('g-idle').onclick=function(){ state='idle'; start(); };

@@ -91,6 +91,7 @@ li{font-size:13.5px;margin-bottom:6px}
     <button id="b-mode">جرّبها زي التطبيق (ملفين)</button>
   </div>
   <p class="muted" style="text-align:center">السكوت 4.33 ثانية (لفّتين) · الكلام 9.17 ثانية · الدورة 13.5 ثانية.</p>
+  <p id="st" class="muted" style="text-align:center"></p>
 </section>
 
 <section>
@@ -123,41 +124,56 @@ li{font-size:13.5px;margin-bottom:6px}
 <script>
 (function(){
   var one=document.getElementById('v-one'), vi=document.getElementById('v-idle'), vt=document.getElementById('v-talk');
-  var sndBtn=document.getElementById('b-snd'), modeBtn=document.getElementById('b-mode');
-  var mode='one', sound=false, passes=0;
+  var sndBtn=document.getElementById('b-snd'), modeBtn=document.getElementById('b-mode'), st=document.getElementById('st');
+  var modes=['one','two','pp'], mi=0, sound=false, passes=0, speechTimer=null;
 
+  function m(){ return modes[mi]; }
   function paint(){
-    one.style.display = mode==='one' ? 'block' : 'none';
-    vi.style.display  = mode==='one' ? 'none' : 'block';
-    vt.style.display  = mode==='one' ? 'none' : 'block';
-    one.muted = !sound; vi.muted = !sound; vt.muted = !sound;
-    modeBtn.textContent = mode==='one' ? 'جرّبها زي التطبيق (ملفين)' : 'رجّع الملف الواحد';
+    var k=m();
+    one.style.display = k==='one' ? 'block' : 'none';
+    vi.style.display  = k==='one' ? 'none' : 'block';
+    vt.style.display  = k==='one' ? 'none' : 'block';
+    one.muted=!sound; vi.muted=!sound; vt.muted=!sound;
+    modeBtn.textContent = k==='one' ? 'جرّبها زي التطبيق (ملفين)'
+                        : (k==='two' ? 'كلام مستمر (لوب عكسي + خروج)' : 'رجّع الملف الواحد');
     sndBtn.textContent = sound ? 'اسكت الصوت' : 'شغّل بالصوت';
+    if(k==='one'){ st.textContent='ملف واحد — مستحيل يحصل تقطيع'; }
+    else if(k==='two'){ st.textContent='ملفين، تبديل عند آخر فريم'; }
   }
+  function clearT(){ if(speechTimer){ clearTimeout(speechTimer); speechTimer=null; } }
   function playIdle(){
-    vt.pause(); vt.currentTime=0;
+    clearT(); vt.pause(); vt.loop=false; vt.currentTime=0;
     vi.currentTime=0; vi.play().catch(function(){});
+    if(m()==='pp'){ st.textContent='سكوت…'; }
   }
   function playTalk(){
     vi.pause(); vi.currentTime=0;
-    vt.currentTime=0; vt.play().catch(function(){});
+    vt.currentTime=0; vt.loop = (m()==='pp');
+    vt.play().catch(function(){}); clearT();
+    if(m()==='pp'){
+      st.textContent='كلام مستمر… الفيديو بيلف عكسي طول ما الكلام شغال';
+      speechTimer=setTimeout(function(){
+        vt.loop=false;
+        st.textContent='خلص الكلام — بينهي اللفة (لحد فريم 47) وبعدها سكوت';
+      },14000);
+    }
   }
   function restart(){
-    if(mode==='one'){ one.currentTime=0; one.play().catch(function(){}); }
+    if(m()==='one'){ clearT(); one.currentTime=0; one.play().catch(function(){}); }
     else { passes=0; playIdle(); }
   }
   vi.loop=false; vt.loop=false;
   vi.addEventListener('ended',function(){
+    if(m()==='one') return;
     passes++;
     if(passes<2){ vi.currentTime=0; vi.play().catch(function(){}); }
     else { passes=0; playTalk(); }
   });
-  vt.addEventListener('ended',function(){ playIdle(); });
+  vt.addEventListener('ended',function(){ if(m()!=='one') playIdle(); });
 
-  sndBtn.onclick=function(){ sound=!sound; paint(); if(mode==='one'){ one.play().catch(function(){}); } else { restart(); } };
-  modeBtn.onclick=function(){ mode = mode==='one' ? 'two' : 'one'; paint(); restart(); };
-  paint();
-  one.play().catch(function(){});
+  sndBtn.onclick=function(){ sound=!sound; paint(); if(m()==='one'){ one.play().catch(function(){}); } else { restart(); } };
+  modeBtn.onclick=function(){ mi=(mi+1)%3; paint(); restart(); };
+  paint(); one.play().catch(function(){});
 })();
 </script>
 </body>

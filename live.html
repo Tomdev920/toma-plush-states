@@ -103,6 +103,7 @@ li{font-size:13.5px;margin-bottom:6px}
   <p><b>«وقّف فورًا»:</b> بيقطع على السكوت في نفس اللحظة، في كل الأوضاع. ده اللي بيضمن إن مفيش انتظار.</p>
   <p><b>«الكلام خلص»:</b> الخروج الطبيعي — بيسيب اللفة الحالية تخلص على فريم 47 وبعدها سكوت.
   بيبقى مفعّل بس وقت الكلام، ولو الكلام لسه ما بدأش مكتوب في السطر تحت إنه مستني.</p>
+  <p><b>الوقفة:</b> لما يقف، بيقف على فريم 47 — عين مفتوحة — وبيفضل ثابت عليه 0.6 ثانية قبل ما السكوت يبدأ يتحرك ويرمش.</p>
   <p class="muted">الصوت مقفول في الأول (المتصفحات بتمنع التشغيل التلقائي بالصوت) — دوس «شغّل الصوت».</p>
 </section>
 
@@ -158,14 +159,14 @@ li{font-size:13.5px;margin-bottom:6px}
     {k:'long', name:'كلام 9.2 ث (زي الأول)', exit:'أقصى خروج 9.2 ث'},
     {k:'one', name:'ملف واحد', exit:'الخروج فوري'}
   ];
-  var mi=0, phase='idle', passes=0, sound=false, exiting=false, timer=null;
+  var mi=0, phase='idle', passes=0, sound=false, exiting=false, timer=null, holdT=null;
 
   function cur(){ return MODES[mi]; }
   function only(k){
     for(var id in V){ V[id].style.display = (id===k) ? 'block' : 'none'; V[id].muted=!sound; }
   }
   function clearT(){ if(timer){ clearTimeout(timer); timer=null; } }
-  function stopAll(){ for(var id in V){ V[id].pause(); V[id].loop=false; } clearT(); }
+  function stopAll(){ for(var id in V){ V[id].pause(); V[id].loop=false; } clearT(); if(holdT){ clearTimeout(holdT); holdT=null; } }
   function paint(){
     var m=cur();
     modeBtn.textContent = 'الوضع: ' + m.name + ' — دوس تغيير';
@@ -184,8 +185,9 @@ li{font-size:13.5px;margin-bottom:6px}
   }
   function goIdle(){
     stopAll(); phase='idle'; passes=0; exiting=false;
-    only('idle'); V.idle.currentTime=0; V.idle.play().catch(function(){});
+    only('idle'); V.idle.currentTime=0; V.idle.pause();
     paint();
+    holdT=setTimeout(function(){ holdT=null; V.idle.play().catch(function(){}); }, 600);
   }
   function goTalk(){
     var m=cur(); if(m.k==='one'){ return; }
